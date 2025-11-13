@@ -1,5 +1,19 @@
 import mysql.connector
 
+# Modificar con los datos de tu servidor de base de datos.
+
+# función para conectar y crear la base de datos si no existe.
+
+
+def conectar_servidor():
+    return mysql.connector.connect(
+        host="localhost",
+        user="root",
+        password="newpassword"
+    )
+
+# función para conectar a la base de datos para el resto de consultas.
+
 
 def conectar():
     return mysql.connector.connect(
@@ -10,7 +24,16 @@ def conectar():
     )
 
 
+def crear_base_datos():
+    conn = conectar_servidor()
+    cursor = conn.cursor()
+    cursor.execute("CREATE DATABASE IF NOT EXISTS agenda_contactos")
+    conn.commit()
+    conn.close()
+
+
 def crear_tabla():
+    crear_base_datos()
     conn = conectar()
     cursor = conn.cursor()
     cursor.execute("""
